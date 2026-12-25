@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper it belongs to."
+title: "Exact integer decoding for cross-GPU learned video compression: research code and campaign scripts"
+type: software
+authors:
+  - {family-names: "El Ghati", given-names: "Omar"}
+  - {family-names: "Alaoui-Fdili", given-names: "Othmane"}
+  - {family-names: "Elghati", given-names: "Hossam"}
+  - {family-names: "Alioua", given-names: "Nawal"}
+  - {family-names: "Bouarifi", given-names: "Walid"}
+repository-code: https://github.com/0elghati/cross-gpu-exact-decoding
+license: MIT

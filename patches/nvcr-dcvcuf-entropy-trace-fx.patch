@@ -1,0 +1,43 @@
+--- a/tests/dcvcuf_entropy_trace.cpp
++++ b/tests/dcvcuf_entropy_trace.cpp
+@@ -22,6 +22,7 @@
+ 
+ #include "diagnostics.hpp"
+ 
++#include <nvcr/bitstream/numerics_identity.hpp>
+ #include <nvcr/dcvcrt/backend.hpp>
+ #include <nvcr/dcvcuf/backend.hpp>
+ #include <nvcr/nvcr.hpp>
+@@ -159,6 +160,24 @@
+     std::ifstream input_;
+ };
+ 
++// Like the CLI, adopt the numerics profile named by the stream's first access unit.
++std::string stream_numerics_profile(const std::filesystem::path& input) {
++    StreamReader reader(input);
++    std::vector<std::byte> record;
++    if (!reader.next(record)) return {};
++    auto packet = nvcr::PacketIO::deserialize(record);
++    if (!packet || !nvcr::AccessUnitIO::has_magic(packet.value().data())) return {};
++    auto unit = nvcr::AccessUnitIO::deserialize(packet.value().data());
++    if (!unit) return {};
++    for (const auto& section : unit.value().sections) {
++        if (section.type != static_cast<std::uint16_t>(nvcr::AccessUnitSectionType::numerics_identity)) continue;
++        auto identity = nvcr::NumericsIdentityIO::deserialize(section.payload);
++        if (!identity) fail("numerics identity: " + identity.error().describe());
++        return identity.value().profile;
++    }
++    return {};
++}
++
+ struct Outcome {
+     bool ok{true};
+     std::uint32_t frames{};
+@@ -207,6 +226,7 @@
+     auto configuration = nvcr::dcvcuf::runtime_configuration(bundle);
+     if (!configuration) fail("configuration: " + configuration.error().describe());
+     configuration.value().runtime.log_level = nvcr::LogLevel::warning;
++    configuration.value().codec.numerics_profile = stream_numerics_profile(input);
+     auto runtime = nvcr::Runtime::create(configuration.value());
+     if (!runtime) fail("runtime: " + runtime.error().describe());
+ 
