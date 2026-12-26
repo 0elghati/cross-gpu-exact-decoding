@@ -1,6 +1,6 @@
 # Exact integer decoding for cross-GPU learned video compression
 
-Omar El Ghati, Othmane Alaoui-Fdili, Hossam Elghati, Nawal Alioua, Walid Bouarifi
+Omar El Ghati, Hossam Elghati, Othmane Alaoui-Fdili, Nawal Alioua, Walid Bouarifi
 
 This repository contains the research code and the campaign scripts of our paper *Exact integer decoding for cross-GPU
 learned video compression*. Learned video codecs often fail to decode on a GPU other than the encoder's, since the two
@@ -25,7 +25,7 @@ and the scripts that ran and checked the cross-GPU campaign.
 | `patches/` | The test patch that makes NVCR 1.7.0 record DCVC-UF entropy traces, and a binding for DCVC-UF's display network |
 
 The results themselves (verdicts, per-frame SHA-256 and PSNR, trace digests, rate and speed records) are in our data
-package on Zenodo. Its DOI will be added here when the package is published.
+package on Zenodo, doi:[10.5281/zenodo.25635458](https://doi.org/10.5281/zenodo.25635458).
 
 ## Requirements
 
