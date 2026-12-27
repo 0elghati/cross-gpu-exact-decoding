@@ -49,8 +49,8 @@ python scripts/cmp_video.py runs/entropy runs/upstream_out.json
 ```
 
 With `--design loop`, the whole loop is exact. `runs/upstream_out.json` is the output of upstream's `test_video.py` for
-the same clip and QPs, which `cmp_video.py` uses as the reference of its BD-rate. The entropy-only run in the paper used
-this version of the code. The full-loop run is older and used an earlier version of it.
+the same clip and QPs, which `cmp_video.py` uses as the reference of its BD-rate. Both runs in the paper used this version
+of the code.
 
 ## Plain FP32 test
 
@@ -91,7 +91,7 @@ below the reference decode in PSNR-Y).
 | F4b | an engine bundle whose integer plans do not match its programs |
 | F5 | a changed stream byte in the package |
 
-`speed_run.py` measures the decoding speed at 1080p with NVCR 1.9.3. Its rules are at the top of the file.
+The speeds in the paper come from the campaign's own decodes.
 
 The tests need no GPU:
 
